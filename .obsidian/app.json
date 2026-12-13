@@ -1,0 +1,7 @@
+{
+  "newFileLocation": "folder",
+  "newFileFolderPath": "raw",
+  "attachmentFolderPath": "./attachments",
+  "newLinkFormat": "absolute",
+  "alwaysUpdateLinks": true
+}
