@@ -132,3 +132,15 @@
 - 安全提示：GitHub API 查询显示该仓库当前为 public；知识库可能包含学校行政、师生姓名等敏感信息，首次提交/推送前需用户确认是否改为 private 或排除敏感目录。
 - 未执行：尚未 `git add`、`git commit` 或 `git push`。
 - 待确认问题：是否首次提交并推送；若推送，是否先将 GitHub 仓库改为 private，或补充敏感目录/文件的 `.gitignore` 规则。
+
+## 2026-12-13 09:02 修复 GitHub SHA-256 哈希算法不兼容并完成首次推送
+
+- 触发方式：Obsidian Git 推送时报错 `fatal: the receiving end does not support this repository's hash algorithm`；用户选择“转 SHA-256 并推送”。
+- 诊断结果：远程 GitHub 仓库协商信息为 `object-format=sha256`，本地原仓库为 SHA-1，二者不兼容。
+- 处理结果：
+  - 旧 SHA-1 仓库元数据已移动到仓库外备份：`/Users/singler/Obsidian-git-sha1-backup-20261213-090158`。
+  - 在 `/Users/singler/Obsidian` 重新执行 `git init -b main --object-format=sha256`，重新绑定 `origin`。
+  - 保留原提交信息、作者和提交时间，生成 SHA-256 根提交 `5ba1b8aa70837ea3ec8d4c8b807b59cf70d8480325ee5953e58682087d6419df`。
+  - 已推送 `main` 并设置上游跟踪；远程 HEAD 现为 `refs/heads/main`。
+- 安全提示：仓库仍为 public，`raw/`、`wiki/sources/` 等内容已随首次提交上传；是否改为 private、是否补充敏感目录忽略规则，仍待用户确认。
+- 待确认问题：是否将 GitHub 仓库改为 private；是否需要排除学校行政、师生信息等敏感来源页。
